@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Fav Person 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(135deg,#ff5f6d,#ffb6c1,#ffc3a0);
+  color:white;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  height:100vh;
+  padding:40px;
+  text-align:center;
+  animation:fadeIn 1s ease;
+}
+
+.page.active{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+/* TYPING GREETING */
+.greet{
+  font-size:22px;
+  font-weight:700;
+  margin-bottom:15px;
+  min-height:30px;
+}
+
+/* TEXT */
+h1{
+  font-size:38px;
+  font-weight:800;
+  margin-bottom:20px;
+  text-shadow:0 0 25px rgba(255,255,255,.7);
+}
+
+p{
+  font-size:20px;
+  font-weight:600;
+  margin:10px 0;
+  animation:slideUp 1s ease forwards;
+}
+
+/* NAV */
+.nav{
+  position:fixed;
+  bottom:18px;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:0 25px;
+}
+
+button{
+  padding:14px 32px;
+  border:none;
+  border-radius:40px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+  background:white;
+  color:#ff3366;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+  transition:.3s;
+}
+
+button:hover{transform:scale(1.15)}
+
+/* EFFECTS */
+.heart{
+  position:fixed;
+  font-size:24px;
+  animation:floatUp 3s linear forwards;
+}
+
+.sparkle{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  animation:sparkle 3s linear forwards;
+}
+
+/* LAST PAGE */
+.last-title{
+  font-size:44px;
+  font-weight:800;
+  letter-spacing:2px;
+  animation:glow 2s infinite alternate;
+}
+
+.last-text{
+  font-size:24px;
+  font-weight:700;
+  margin:12px 0;
+}
+
+.surpriseBox{
+  display:none;
+  margin-top:25px;
+  padding:30px;
+  border-radius:25px;
+  background:rgba(255,255,255,.2);
+  animation:pop 1s ease forwards;
+}
+
+.surpriseText{
+  font-size:40px;
+  font-weight:800;
+  text-shadow:0 0 35px #ff0033;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.9)}
+  to{opacity:1}
+}
+
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1}
+}
+
+@keyframes floatUp{
+  from{bottom:0;opacity:1}
+  to{bottom:180px;opacity:0}
+}
+
+@keyframes sparkle{
+  from{top:-10px;opacity:1}
+  to{top:100vh;opacity:0}
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 15px #fff}
+  to{text-shadow:0 0 40px #ffb6c1}
+}
+
+@keyframes pop{
+  0%{transform:scale(0)}
+  100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- FRONT -->
+<div class="page active">
+  <div class="greet" data-text="Hey beautiful 💖"></div>
+  <h1>Happy New Year to my<br>Best Friend & Biggest Support</h1>
+  <p>You make life feel lighter just by being there ✨</p>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="greet" data-text="Hey cutie ✨"></div>
+  <p>🌟 I hope all your dreams start coming true this year</p>
+  <p>💫 You deserve nothing but the best in life</p>
+  <p>🌸 May this year bring you everything your heart wants</p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="greet" data-text="Hey sunshine 🌸"></div>
+  <p>😂 Let this year be full of laughter and good memories</p>
+  <p>📸 May every moment make you smile</p>
+  <p>💖 You truly deserve happiness that stays</p>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="greet" data-text="Hey star 💫"></div>
+  <p>🏆 May your hard work be rewarded with great results</p>
+  <p>🧘‍♀️ I wish you good health and peace of mind</p>
+  <p>🚀 You are meant for success</p>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="greet" data-text="Hey my person 💖"></div>
+  <p>🤝 No matter what changes, our friendship will remain strong</p>
+  <p>💗 Thank you for being honest, caring, and real</p>
+  <p>🌈 Life feels easier with a friend like you</p>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <div class="greet" data-text="Just for you 💕"></div>
+  <div class="last-title">MY FAV PERSON 💖✨</div>
+  <p class="last-text">I’m excited to create more memories with you</p>
+  <p class="last-text">Cheers to more fun, talks, and adventures</p>
+  <p class="last-text">I feel lucky every day to call you my best friend</p>
+
+  <button onclick="surprise()">✨ TAP TO SURPRISE ✨</button>
+
+  <div class="surpriseBox" id="surpriseBox">
+    <div class="surpriseText">
+      🎉 HAPPY NEW YEAR<br>YOU ARE REALLY SPECIAL 💖
+    </div>
+  </div>
+</div>
+
+<div class="nav">
+  <button onclick="prev()">⬅ Previous</button>
+  <button onclick="next()">Next ➡</button>
+</div>
+
+<script>
+let i=0;
+const pages=document.querySelectorAll('.page');
+
+function show(n){
+  pages.forEach(p=>p.classList.remove('active'));
+  pages[n].classList.add('active');
+  typeText(pages[n].querySelector('.greet'));
+}
+
+function next(){
+  if(i<pages.length-1){i++;show(i);hearts();}
+}
+
+function prev(){
+  if(i>0){i--;show(i);}
+}
+
+/* TYPING EFFECT */
+function typeText(el){
+  if(!el) return;
+  const text=el.getAttribute("data-text");
+  el.innerHTML="";
+  let idx=0;
+  const timer=setInterval(()=>{
+    el.innerHTML+=text.charAt(idx);
+    idx++;
+    if(idx===text.length) clearInterval(timer);
+  },80);
+}
+
+function hearts(){
+  for(let j=0;j<18;j++){
+    let h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),3000);
+  }
+}
+
+function surprise(){
+  document.getElementById("surpriseBox").style.display="block";
+  hearts();
+}
+
+/* sparkles */
+setInterval(()=>{
+  let s=document.createElement("div");
+  s.className="sparkle";
+  s.style.left=Math.random()*100+"vw";
+  document.body.appendChild(s);
+  setTimeout(()=>s.remove(),3000);
+},120);
+
+/* START FIRST PAGE TYPING */
+typeText(document.querySelector('.page.active .greet'));
+</script>
+
+</body>
+</html>
